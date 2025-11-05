@@ -38,6 +38,9 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
+      - name: Make Gradle executable
+        run: chmod +x android/gradlew
+
       - name: Build Debug APK
         working-directory: android
         env:
@@ -80,6 +83,7 @@ jobs:
       - name: Xcode build (Debug, iPhone Simulator)
         working-directory: ios
         run: |
+          gem install xcpretty --no-document
           xcodebuild -workspace awesomeproject.xcworkspace \
             -scheme awesomeproject \
             -configuration Debug \
