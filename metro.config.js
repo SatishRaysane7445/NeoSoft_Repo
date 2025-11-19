@@ -4,7 +4,16 @@ const defaultConfig = getDefaultConfig(__dirname);
 
 module.exports = mergeConfig(defaultConfig, {
   resolver: {
-    // Ensure we don't drop defaults like 'json'
-    sourceExts: [...defaultConfig.resolver.sourceExts, 'cjs'],
+    // Include .cjs and .mjs extensions to handle modern JS modules properly
+    sourceExts: [...defaultConfig.resolver.sourceExts, 'cjs', 'mjs', 'jsx'],
+  },
+  transformer: {
+    // Keep inline requires enabled for better performance
+    getTransformOptions: async () => ({
+      transform: {
+        experimentalImportSupport: false,
+        inlineRequires: true,
+      },
+    }),
   },
 });
