@@ -190,10 +190,3 @@ const styles = StyleSheet.create({
   userText: { color: "#000" },
   botText: { color: "#333" },
 });
-
-
-
-
-
-
-
